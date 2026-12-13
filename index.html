@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catatan Buat Kalian — Rahima & Sri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: radial-gradient(circle at top left, #ffe4e6, transparent 45%),
+                  radial-gradient(circle at bottom right, #e0e7ff, transparent 45%),
+                  #fafafa;
+      color: #1e293b;
+    }
+    .kartu {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 34px 30px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.07);
+    }
+    .label-atas {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6366f1;
+      background: #eef2ff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: "Playfair Display", serif;
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      color: #0f172a;
+    }
+    .subjudul {
+      margin: 0 0 24px;
+      color: #64748b;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .tombol-grup {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #1e293b;
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    button:hover {
+      background: #4f46e5;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+    }
+    button.aktif {
+      background: #4f46e5;
+    }
+    button.sekunder {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    button.sekunder:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+      box-shadow: none;
+    }
+    .kotak-pesan {
+      min-height: 200px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px;
+      white-space: pre-line;
+      line-height: 1.75;
+      font-size: 0.98rem;
+      color: #334155;
+    }
+    .placeholder {
+      color: #94a3b8;
+      font-style: italic;
+    }
+    .kursor::after {
+      content: "|";
+      color: #4f46e5;
+      font-weight: bold;
+      animation: kedip 0.8s infinite;
+    }
+    @keyframes kedip {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="kartu">
+    <span class="label-atas">3 Tahun Bareng</span>
+    <h1>Ada Pesan Kecil Buat Kamu</h1>
+    <p class="subjudul">Klik nama kamu aja, santai kok isinya.</p>
+
+    <div class="tombol-grup">
+      <button id="btn-rahima" onclick="tulisSurat('rahima')">Rahima</button>
+      <button id="btn-sri" onclick="tulisSurat('sri')">Sri</button>
+      <button class="sekunder" onclick="hapusPesan()">Tutup</button>
+    </div>
+
+    <div id="pesan" class="kotak-pesan placeholder">Pilih nama dulu di atas...</div>
+  </div>
+
+  <script>
+    let jedaKetik = null;
+
+    const daftarSurat = {
+      rahima:
+        "Hi Ima,\n\n" +
+        "Ga kerasa ya, udah 3 tahun aja nih cihuyy. Banyak lah pokoknya yang udah kita lewatin, tau-tau Ima udah mandiri tuh ngekos sendiri di kota orang.\n\n" +
+        "Jujur aku cuma iseng-iseng aja bikin beginian soalnya penasaran. Tapi itu beneran, aku bangga sama kalian.\n\n" +
+        "Sehat-sehat terus ya, aku tunggu di Bandung!",
+      sri:
+        "Hi Nci,\n\n" +
+        "Cie udah 3 tahun aja kita temenan. Makasih ya udah jadi salah satu orang yang nemenin proses aku.\n\n" +
+        "Sebenernya aku penasaran bikin yang kayak gini. Tapi kalo aku bilang aku bangga sama kalian, itu bener. Rill no fek fek.\n\n" +
+        "Semangat terus ya, kita harus sukses bareng-bareng!"
+    };
+
+    function setTombolAktif(nama) {
+      document.getElementById("btn-rahima").classList.toggle("aktif", nama === "rahima");
+      document.getElementById("btn-sri").classList.toggle("aktif", nama === "sri");
+    }
+
+    function tulisSurat(nama) {
+      clearTimeout(jedaKetik);
+      setTombolAktif(nama);
+
+      const layar = document.getElementById("pesan");
+      const teks = daftarSurat[nama];
+      layar.classList.remove("placeholder");
+      layar.classList.add("kursor");
+      layar.textContent = "";
+
+      let indeks = 0;
+      function ketikHuruf() {
+        if (indeks < teks.length) {
+          layar.textContent += teks[indeks];
+          indeks++;
+          jedaKetik = setTimeout(ketikHuruf, 26);
+        } else {
+          layar.classList.remove("kursor");
+        }
+      }
+      ketikHuruf();
+    }
+
+    function hapusPesan() {
+      clearTimeout(jedaKetik);
+      setTombolAktif(null);
+      const layar = document.getElementById("pesan");
+      layar.classList.remove("kursor");
+      layar.classList.add("placeholder");
+      layar.textContent = "Pilih nama dulu di atas...";
+    }
+  </script>
+</body>
+</html>
